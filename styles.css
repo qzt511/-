@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    "Inter", "SF Pro Display", "Microsoft YaHei", "PingFang SC", system-ui,
+    sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(45, 131, 255, 0.12), transparent 28%),
+    radial-gradient(circle at 80% 20%, rgba(255, 84, 172, 0.1), transparent 24%),
+    #000;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 7vh;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 900ms ease,
+    transform 900ms ease;
+}
+
+.overlay.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  font-size: clamp(13px, 2.4vw, 15px);
+  letter-spacing: 0;
+  transform: translateX(-50%);
+  animation: breathe 1.8s ease-in-out infinite;
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+}
+
+.hint.hide {
+  opacity: 0;
+  transform: translate(-50%, 12px);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 6vw, 58px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow:
+    0 0 18px rgba(255, 190, 87, 0.36),
+    0 0 42px rgba(255, 80, 160, 0.22);
+}
+
+#subMessage {
+  margin: 0;
+  max-width: min(620px, 86vw);
+  color: rgba(255, 255, 255, 0.74);
+  font-size: clamp(14px, 2.8vw, 18px);
+  line-height: 1.6;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(91, 194, 255, 0.28);
+  }
+}
